@@ -1,0 +1,37 @@
+<%- include('partials/head') %>
+    <%- include('partials/navbar') %>
+        <main class="container mt-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-4">รายชื่อผู้ใช้งานในระบบ</h2>
+            <a href="/register" class="btn btn-success">+ เพิ่มผู้ใช้งาน</a>
+            </div>
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>รายชื่่อผู้ใช้งาน</th>
+                        <th>Email</th>
+                        <th>วันที่สมัคร</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% users_data.forEach(function(user) { %>
+                        <tr>
+                            <td>
+                                <%= user.id %>
+                            </td>
+                            <td>
+                                <%= user.username %>
+                            </td>
+                            <td>
+                                <%= user.email %>
+                            </td>
+                            <td>
+                                <%= new Date(user.created_at) .toLocaleString('th-TH') %>
+                            </td>
+                        </tr>
+                        <% }); %>
+                </tbody>
+            </table>
+        </main>
+        <%- include('partials/footer') %>
